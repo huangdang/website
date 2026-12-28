@@ -22,6 +22,12 @@ const router = createRouter({
           path: 'game',
           name: 'Game',
           component: () => import('@/views/game/index.vue'),
+          meta: {
+            title: '游戏',
+            keepAlive: false,
+            requireAuth: false,
+            transitionName: 'fade'
+          }
         },
         // 我的博客
         {
@@ -29,7 +35,7 @@ const router = createRouter({
           name: 'Blog',
           component: () => import('@/views/blog/index.vue'),
           meta: {
-            title: '我的博客',
+            title: '日志',
             keepAlive: false,
             requireAuth: false,
             transitionName: 'fade'
@@ -75,6 +81,11 @@ const router = createRouter({
       }
     }
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  next()
+  document.title = to.meta.title as string
 })
 
 export default router

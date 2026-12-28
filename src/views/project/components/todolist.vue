@@ -13,19 +13,35 @@ type FilterType = 'all' | 'active' | 'completed'
 const inputText = ref('')
 const filter = ref<FilterType>('all')
 const todos = ref<TodoItem[]>([
-  { id: 1, text: '04号 中信银行', price: [], done: false },
-  { id: 2, text: '07号 金条', price: [], done: false },
-  { id: 3, text: '10号 小鹏汽车', price: [2974.31], done: false },
+  { id: 1, text: '04号 中信银行', price: [1511.84], done: false },
+  { id: 2, text: '07号 金条', price: [847.32], done: false },
   { id: 4, text: '10号 白条', price: [], done: false },
-  { id: 11, text: '12号 滴滴', price: [], done: false },
-  { id: 5, text: '13号 微粒贷', price: [1280.94], done: false },
-  { id: 6, text: '13号 交通银行惠民贷', price: [433.80,369.19,1752.71], done: false },
-  { id: 7, text: '14号 借呗', price: [7640.74], done: false },
-  { id: 12, text: '14号 抖音', price: [816.54], done: false },
-  { id: 8, text: '20号 花呗', price: [862.24], done: false },
-  { id: 9, text: '24号 招商银行', price: [222.8,1723.06], done: false },
-  { id: 10, text: '30号 金条', price: [13202,1396.25], done: false }
+  { id: 5, text: '12号 滴滴', price: [1766], done: false },
+  { id: 6, text: '13号 微粒贷', price: [1280.94], done: false },
+  { id: 7, text: '13号 交通银行惠民贷', price: [738.38,433.80,369.19,1752.71], done: false },
+  { id: 8, text: '14号 借呗', price: [6695.90], done: false },
+  { id: 9, text: '14号 抖音', price: [844.78], done: false },
+  { id: 10, text: '18号 美团', price: [956.51], done: false },
+  { id: 11, text: '20号 花呗', price: [522.67], done: false },
+  { id: 12, text: '24号 招商银行', price: [615.78,2091.69], done: false },
+  { id: 13, text: '30号 金条', price: [13202,1396.25], done: false }
 ])
+
+const total = {
+  金条: 63730.3,
+  滴滴: 15894.06,
+  微粒贷: 13240.76,
+  交通银行惠民贷: 31345.68,
+  借呗: 27758.86,
+  放心借: 6887.17,
+  美团: 10000,
+  招商银行: 19332.89
+}
+const totalSum = ref(0)
+Object.values(total).forEach(value => {
+  totalSum.value += value
+})
+console.log('不含利息', totalSum.value.toFixed(2))
 
 // 过滤后的列表
 const filteredTodos = computed(() => {
@@ -195,7 +211,7 @@ const clearCompleted = () => {
             @dblclick="startEdit(item)"
           >
             {{ itemText(item) }}
-            <span style="color: red;">{{ itemPriceTotal(item.price) }}元</span>
+            <span style="color: red;">{{ itemPriceTotal(item.price).toFixed(2) }}元</span>
           </div>
           
           <el-button
